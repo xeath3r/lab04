@@ -1,31 +1,43 @@
-// js/utils.js – допоміжні функції з ЛР3, оформлені як модуль
+// utils.ts – допоміжні функції
+import type { Guard } from '@/ts/guards';
+import type { Entity } from '@/ts/types';
 
-// debounce з ЛР3 (js/events.js): обробник виконується після паузи delay мс
-export const debounce = (fn, delay) => {
-  let timerId; // спільна для всіх викликів обгортки (замикання)
-  return (...args) => {
-    clearTimeout(timerId);
-    timerId = setTimeout(() => fn(...args), delay);
+// Обробник виконується після паузи delay мс; типи його параметрів зберігаються
+export const debounce = <A extends unknown[]>(fn: (...args: A) => void, delay: number) => {
+  let timerId: number | undefined; // спільна для всіх викликів обгортки (замикання)
+  return (...args: A): void => {
+    window.clearTimeout(timerId);
+    timerId = window.setTimeout(() => fn(...args), delay);
   };
 };
 
-// Захищене читання з ЛР3 (js/storage.js), узагальнене для будь-якого ключа:
-// порожнє, пошкоджене або чуже за формою сховище дає null
-export const readStorage = (key, isValid) => {
+// Значення однієї властивості з кожного об'єкта: pluck(posts, 'title')
+export const pluck = <T, K extends keyof T>(items: readonly T[], key: K): T[K][] =>
+  items.map((item) => item[key]);
+
+// Дописує нові записи без повторів за id
+export const mergeById = <T extends Entity>(current: readonly T[], next: readonly T[]): T[] => [
+  ...new Map([...current, ...next].map((item) => [item.id, item])).values(),
+];
+
+const messageOf = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error);
+
+// Порожнє, пошкоджене або чуже за формою сховище дає null
+export const readStorage = <T>(key: string, guard: Guard<T>): T | null => {
   try {
-    const data = JSON.parse(localStorage.getItem(key) ?? 'null');
-    return isValid(data) ? data : null;
+    const data: unknown = JSON.parse(localStorage.getItem(key) ?? 'null');
+    return guard(data) ? data : null;
   } catch (error) {
-    console.warn('Сховище пошкоджене, дані пропущено:', error.message);
+    console.warn('Сховище пошкоджене, дані пропущено:', messageOf(error));
     return null;
   }
 };
 
-// Запис теж може не вдатися (сховище переповнене або заборонене)
-export const writeStorage = (key, value) => {
+export const writeStorage = <T>(key: string, value: T): void => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn('Не вдалося записати у сховище:', error.message);
+    console.warn('Не вдалося записати у сховище:', messageOf(error));
   }
 };
