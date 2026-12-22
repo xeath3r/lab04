@@ -1,7 +1,7 @@
 {
   "name": "silentpanel-users",
   "version": "1.0.0",
-  "description": "Довідник користувачів: ЛР5, збирання засобами Vite",
+  "description": "Довідник користувачів: ЛР6, TypeScript і Vite",
   "author": "Приходько Святослав",
   "private": true,
   "type": "module",
@@ -10,12 +10,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -b && vite build",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "typecheck:errors": "tsc -p tsconfig.errors.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write \"src/**/*.{js,scss,html}\""
+    "format": "prettier --write \"src/**/*.{ts,scss,html}\""
   },
   "browserslist": [
     "> 0.5%",
@@ -24,6 +26,7 @@
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@types/node": "^26.0.0",
     "autoprefixer": "^10.4.0",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.1.0",
@@ -31,6 +34,8 @@
     "postcss": "^8.5.0",
     "prettier": "^3.0.0",
     "sass": "^1.105.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.0.0",
     "vite": "^8.0.0"
   }
 }
