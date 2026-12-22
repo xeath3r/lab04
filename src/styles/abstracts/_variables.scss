@@ -1,0 +1,37 @@
+// Кольори світлої теми
+$color-bg: #f2f4f8;
+$color-surface: #ffffff;
+$color-text: #1f2937;
+$color-muted: #4b5563;
+$color-primary: #1d4ed8;
+$color-on-primary: #ffffff;
+$color-accent: #b91c1c;
+$color-border: #d1d5db;
+$color-focus: #f59e0b;
+$color-link: #1d4ed8;
+
+// Кольори темної теми
+$dark-bg: #111827;
+$dark-surface: #1f2937;
+$dark-text: #f3f4f6;
+$dark-muted: #d1d5db;
+$dark-primary: #2563eb;
+$dark-accent: #dc2626;
+$dark-border: #374151;
+$dark-link: #93c5fd;
+
+// Відступи й розміри
+$gap: 1rem;
+$gap-small: 0.5rem;
+$radius: 8px;
+$sidebar-width: 220px;
+$max-width: 1200px;
+$speed: 0.2s;
+
+// Шрифти
+$font-base: Arial, Helvetica, sans-serif;
+$font-code: Consolas, 'Courier New', monospace;
+
+// Точки перелому
+$bp-tablet: 768px;
+$bp-desktop: 1200px;

@@ -1,0 +1,45 @@
+@use '../abstracts/variables' as v;
+
+// Кольори, які змінює темна тема, лишаються змінними CSS
+:root {
+  --color-bg: #{v.$color-bg};
+  --color-surface: #{v.$color-surface};
+  --color-text: #{v.$color-text};
+  --color-muted: #{v.$color-muted};
+  --color-primary: #{v.$color-primary};
+  --color-accent: #{v.$color-accent};
+  --color-border: #{v.$color-border};
+  --color-link: #{v.$color-link};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #{v.$dark-bg};
+    --color-surface: #{v.$dark-surface};
+    --color-text: #{v.$dark-text};
+    --color-muted: #{v.$dark-muted};
+    --color-primary: #{v.$dark-primary};
+    --color-accent: #{v.$dark-accent};
+    --color-border: #{v.$dark-border};
+    --color-link: #{v.$dark-link};
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.page {
+  margin: 0;
+  font-family: v.$font-base;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}

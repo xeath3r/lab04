@@ -1,0 +1,6 @@
+@use 'sass:math';
+
+// Переведення пікселів макета в rem: rem(14) дає 0.875rem
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}

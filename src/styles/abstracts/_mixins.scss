@@ -1,0 +1,23 @@
+@use 'variables' as v;
+
+// Стилі від заданої ширини екрана (mobile first)
+@mixin respond-from($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// Помітний фокус для клавіатури
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 3px solid v.$color-focus;
+    outline-offset: 2px;
+  }
+}
+
+// Біла (або темна) панель із заокругленими кутами
+@mixin surface {
+  padding: v.$gap;
+  background-color: var(--color-surface);
+  border-radius: v.$radius;
+}
