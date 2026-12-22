@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+    /* Цільова платформа: Node.js, без DOM */
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
+
+    /* Модулі */
+    "module": "NodeNext",
+    "verbatimModuleSyntax": true,
+
+    /* Виведення */
+    "noEmit": true,
+
+    /* Строгість і швидкодія */
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["vite.config.ts"]
+}

@@ -1,17 +1,21 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier/flat';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist/', 'dist-dev/']),
-  js.configs.recommended,
+  // examples містить навмисні помилки типів
+  globalIgnores(['dist/', 'dist-dev/', 'examples/']),
   {
-    files: ['src/**/*.js'],
-    languageOptions: { globals: globals.browser },
+    files: ['**/*.ts'],
+    extends: [js.configs.recommended, tseslint.configs.recommendedTypeChecked],
+    languageOptions: {
+      globals: globals.browser,
+      parserOptions: { projectService: true }, // типи з файлів tsconfig
+    },
     rules: {
-      'no-unused-vars': 'warn',
-      // повідомлення про збої дозволено, console.log - ні
+      '@typescript-eslint/no-explicit-any': 'error',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       eqeqeq: 'error',
     },
