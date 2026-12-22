@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.form {
+  &__label {
+    font-size: f.rem(14);
+    font-weight: bold;
+  }
+
+  &__input {
+    padding: 0.45rem 0.6rem;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: v.$radius;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    @include m.focus-ring;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$gap;
+  margin-bottom: v.$gap;
+
+  &__field {
+    display: flex;
+    flex: 1 1 160px;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
