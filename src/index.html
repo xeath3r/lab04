@@ -1,102 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Довідник користувачів – ЛР4</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/api.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Довідник користувачів – ЛР5</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles/main.scss" />
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body class="page">
+    <div class="layout">
+      <header class="layout__header header">
+        <a class="header__logo" href="./">SilentPanel</a>
+        <nav class="header__nav" aria-label="Головна навігація">
+          <ul class="menu">
+            <li class="menu__item"><a class="menu__link" href="#users">Користувачі</a></li>
+            <li class="menu__item"><a class="menu__link" href="#experiments">Досліди</a></li>
+          </ul>
+        </nav>
+      </header>
 
-  <!-- Модуль: працює лише через локальний HTTP-сервер -->
-  <script type="module" src="js/app.js"></script>
-</head>
-<body class="page">
-  <div class="layout">
+      <aside class="layout__sidebar sidebar">
+        <h2 class="sidebar__title">Джерело даних</h2>
+        <p>
+          REST API jsonplaceholder.<wbr />typicode.com: користувачі, їхні публікації та альбоми.
+        </p>
+        <p>Режим: <b data-env="mode"></b></p>
+        <p>Адреса API: <b data-env="api"></b></p>
+      </aside>
 
-    <header class="layout__header header">
-      <a class="header__logo" href="index.html">SilentPanel</a>
-      <nav class="header__nav" aria-label="Головна навігація">
-        <ul class="menu">
-          <li class="menu__item"><a class="menu__link" href="index.html">Список справ</a></li>
-          <li class="menu__item"><a class="menu__link" href="tasks.html">Задачі</a></li>
-          <li class="menu__item"><a class="menu__link" href="strict.html">Строгий режим</a></li>
-          <li class="menu__item"><a class="menu__link" href="api.html">Користувачі</a></li>
-        </ul>
-      </nav>
-    </header>
+      <main class="layout__main main">
+        <h1 class="main__title" id="users">Довідник користувачів</h1>
 
-    <aside class="layout__sidebar sidebar">
-      <h2 class="sidebar__title">Джерело даних</h2>
-      <p>REST API jsonplaceholder.typicode.com: користувачі, їхні публікації та альбоми.</p>
-    </aside>
-
-    <main class="layout__main main">
-      <h1 class="main__title">Довідник користувачів</h1>
-
-      <!-- Підказка, якщо сторінку відкрито з диска: модулі з file:// не працюють -->
-      <p class="status status--error" id="file-notice" hidden>
-        Сторінку відкрито без сервера. Запустіть start.bat і відкрийте http://localhost:8080/api.html
-      </p>
-      <script>
-        document.getElementById("file-notice").hidden = location.protocol !== "file:";
-      </script>
-
-      <!-- Пошук і фільтри -->
-      <div class="toolbar">
-        <div class="toolbar__field">
-          <label class="form__label" for="user-search">Пошук</label>
-          <input class="form__input" id="user-search" type="search" placeholder="Ім'я, пошта, місто…">
+        <!-- Пошук і фільтри -->
+        <div class="toolbar">
+          <div class="toolbar__field">
+            <label class="form__label" for="user-search">Пошук</label>
+            <input
+              class="form__input"
+              id="user-search"
+              type="search"
+              placeholder="Ім'я, пошта, місто…"
+            />
+          </div>
+          <div class="toolbar__field">
+            <label class="form__label" for="user-city">Місто</label>
+            <select class="form__input" id="user-city">
+              <option value="">Усі</option>
+            </select>
+          </div>
+          <div class="toolbar__field">
+            <label class="form__label" for="user-company">Компанія</label>
+            <select class="form__input" id="user-company">
+              <option value="">Усі</option>
+            </select>
+          </div>
         </div>
-        <div class="toolbar__field">
-          <label class="form__label" for="user-city">Місто</label>
-          <select class="form__input" id="user-city">
-            <option value="">Усі</option>
-          </select>
+
+        <!-- Стани інтерфейсу: одночасно видно не більше однієї панелі -->
+        <div class="status" data-panel="loading" role="status" hidden>
+          <span class="status__spinner" aria-hidden="true"></span>
+          <p class="status__text"></p>
         </div>
-        <div class="toolbar__field">
-          <label class="form__label" for="user-company">Компанія</label>
-          <select class="form__input" id="user-company">
-            <option value="">Усі</option>
-          </select>
+        <div class="status status--error" data-panel="error" role="alert" hidden>
+          <p class="status__message"></p>
+          <button class="button status__retry" type="button">Повторити</button>
         </div>
-      </div>
+        <p class="status" data-panel="empty" hidden>Користувачів не знайдено.</p>
 
-      <!-- Стани інтерфейсу: одночасно видно не більше однієї панелі -->
-      <div class="status" data-panel="loading" role="status" hidden>
-        <span class="status__spinner" aria-hidden="true"></span>
-        <p class="status__text"></p>
-      </div>
-      <div class="status status--error" data-panel="error" role="alert" hidden>
-        <p class="status__message"></p>
-        <button class="button status__retry" type="button">Повторити</button>
-      </div>
-      <p class="status" data-panel="empty" hidden>Користувачів не знайдено.</p>
+        <p class="users__cache"></p>
+        <div class="cards users__cards"></div>
+        <button class="button users__more" type="button" hidden>Показати ще</button>
 
-      <p class="users__cache"></p>
-      <div class="cards users__cards"></div>
-      <button class="button users__more" type="button" hidden>Показати ще</button>
+        <section class="details" aria-live="polite" hidden></section>
 
-      <section class="details" aria-live="polite" hidden></section>
+        <!-- Досліди для звіту -->
+        <section class="experiments" id="experiments">
+          <h2>Досліди</h2>
+          <div class="experiments__buttons">
+            <button class="button button--light" type="button" data-experiment="time">
+              Послідовно чи паралельно
+            </button>
+            <button class="button button--light" type="button" data-experiment="failure">
+              all чи allSettled
+            </button>
+            <button class="button button--light" type="button" data-experiment="simple">
+              Простий запит
+            </button>
+            <button class="button button--light" type="button" data-experiment="preflight">
+              Запит із preflight
+            </button>
+            <button class="button button--light" type="button" data-experiment="blocked">
+              Заблокований запит
+            </button>
+            <button class="button button--light" type="button" data-action="show-404">
+              Помилка 404
+            </button>
+          </div>
+          <ul class="log" data-log="experiments" aria-live="polite"></ul>
+        </section>
+      </main>
 
-      <!-- Досліди для звіту -->
-      <section class="experiments">
-        <h2>Досліди</h2>
-        <div class="experiments__buttons">
-          <button class="button button--light" type="button" data-experiment="time">Послідовно чи паралельно</button>
-          <button class="button button--light" type="button" data-experiment="failure">all чи allSettled</button>
-          <button class="button button--light" type="button" data-experiment="simple">Простий запит</button>
-          <button class="button button--light" type="button" data-experiment="preflight">Запит із preflight</button>
-          <button class="button button--light" type="button" data-experiment="blocked">Заблокований запит</button>
-          <button class="button button--light" type="button" data-action="show-404">Помилка 404</button>
-        </div>
-        <ul class="log" data-log="experiments" aria-live="polite"></ul>
-      </section>
-    </main>
-
-    <footer class="layout__footer footer">
-      <p class="footer__text">&copy; 2026 SilentPanel. Лабораторна робота №4.</p>
-    </footer>
-
-  </div>
-</body>
+      <footer class="layout__footer footer">
+        <p class="footer__text">&copy; 2026 SilentPanel. Лабораторна робота №5.</p>
+      </footer>
+    </div>
+  </body>
 </html>

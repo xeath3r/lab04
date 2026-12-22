@@ -13,10 +13,10 @@ export const debounce = (fn, delay) => {
 // порожнє, пошкоджене або чуже за формою сховище дає null
 export const readStorage = (key, isValid) => {
   try {
-    const data = JSON.parse(localStorage.getItem(key) ?? "null");
+    const data = JSON.parse(localStorage.getItem(key) ?? 'null');
     return isValid(data) ? data : null;
   } catch (error) {
-    console.warn("Сховище пошкоджене, дані пропущено:", error.message);
+    console.warn('Сховище пошкоджене, дані пропущено:', error.message);
     return null;
   }
 };
@@ -26,6 +26,6 @@ export const writeStorage = (key, value) => {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    console.warn("Не вдалося записати у сховище:", error.message);
+    console.warn('Не вдалося записати у сховище:', error.message);
   }
 };
