@@ -1,0 +1,12 @@
+@use '../abstracts/variables' as v;
+
+.footer {
+  padding: v.$gap;
+  text-align: center;
+  color: v.$color-on-primary;
+  background-color: var(--color-primary);
+
+  &__text {
+    margin: 0;
+  }
+}

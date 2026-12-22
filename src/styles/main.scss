@@ -1,0 +1,23 @@
+@use 'base/reset';
+@use 'components/layout';
+@use 'components/header';
+@use 'components/footer';
+@use 'components/sidebar';
+@use 'components/button';
+@use 'components/form';
+@use 'components/card';
+@use 'components/status';
+@use 'components/users';
+@use 'components/experiments';
+
+// Вимкнення анімації за налаштуванням системи
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after {
+    transition: none !important;
+  }
+
+  .status__spinner {
+    animation-duration: 3s;
+  }
+}

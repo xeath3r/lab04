@@ -1,0 +1,59 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$gap;
+  padding: v.$gap;
+  color: v.$color-on-primary;
+  background-color: var(--color-primary);
+
+  &__logo {
+    font-size: f.rem(22.4);
+    font-weight: bold;
+    color: v.$color-on-primary;
+    text-decoration: none;
+
+    @include m.focus-ring;
+  }
+
+  @include m.respond-from(v.$bp-tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: v.$gap-small;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    color: v.$color-on-primary;
+    text-decoration: none;
+    transition:
+      transform v.$speed,
+      opacity v.$speed;
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-2px);
+      opacity: 0.8;
+    }
+
+    @include m.focus-ring;
+  }
+
+  @include m.respond-from(v.$bp-tablet) {
+    flex-direction: row;
+  }
+}

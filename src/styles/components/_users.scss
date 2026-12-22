@@ -1,0 +1,33 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.users {
+  &__cache {
+    font-size: f.rem(14);
+    color: var(--color-muted);
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__details {
+    margin-top: auto;
+  }
+
+  &__more {
+    display: block;
+    margin: v.$gap auto;
+  }
+}
+
+.details {
+  @include m.surface;
+
+  margin: v.$gap 0;
+
+  &__list {
+    padding-left: 1.2rem;
+  }
+}
