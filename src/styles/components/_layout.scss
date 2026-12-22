@@ -1,0 +1,65 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas:
+    'header'
+    'sidebar'
+    'main'
+    'footer';
+  gap: v.$gap;
+  min-height: 100vh;
+
+  &__header {
+    grid-area: header;
+  }
+
+  &__sidebar {
+    grid-area: sidebar;
+  }
+
+  &__main {
+    grid-area: main;
+  }
+
+  &__footer {
+    grid-area: footer;
+  }
+
+  @include m.respond-from(v.$bp-tablet) {
+    grid-template-columns: v.$sidebar-width 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'header header'
+      'sidebar main'
+      'footer footer';
+  }
+
+  @include m.respond-from(v.$bp-desktop) {
+    grid-template-columns: v.$sidebar-width minmax(0, v.$max-width - v.$sidebar-width);
+    justify-content: center;
+  }
+}
+
+.main {
+  padding: 0 v.$gap;
+
+  &__title {
+    margin: 0 0 v.$gap;
+    font-size: f.rem(28);
+  }
+
+  @include m.respond-from(v.$bp-tablet) {
+    padding: 0 v.$gap 0 0;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: v.$gap;
+}

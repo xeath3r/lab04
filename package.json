@@ -1,0 +1,36 @@
+{
+  "name": "silentpanel-users",
+  "version": "1.0.0",
+  "description": "Довідник користувачів: ЛР5, збирання засобами Vite",
+  "author": "Приходько Святослав",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"src/**/*.{js,scss,html}\""
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "autoprefixer": "^10.4.0",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.1.0",
+    "globals": "^17.0.0",
+    "postcss": "^8.5.0",
+    "prettier": "^3.0.0",
+    "sass": "^1.105.0",
+    "vite": "^8.0.0"
+  }
+}

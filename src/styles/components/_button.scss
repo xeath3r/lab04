@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: v.$color-on-primary;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none; // Autoprefixer додає -webkit-user-select
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: v.$radius;
+  transition:
+    transform v.$speed,
+    opacity v.$speed;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--light {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+  &--small {
+    padding: 0.2rem 0.6rem;
+    font-size: f.rem(14);
+  }
+
+  @include m.focus-ring;
+}

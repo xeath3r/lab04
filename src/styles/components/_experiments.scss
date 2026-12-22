@@ -1,0 +1,28 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+@use '../abstracts/functions' as f;
+
+.experiments {
+  margin-top: v.$gap * 2;
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$gap-small;
+    margin-bottom: v.$gap;
+  }
+}
+
+.log {
+  @include m.surface;
+
+  margin: 0 0 v.$gap;
+  font-family: v.$font-code;
+  font-size: f.rem(14);
+  list-style: none;
+
+  &__item {
+    padding: 0.15rem 0;
+    overflow-wrap: anywhere;
+  }
+}
